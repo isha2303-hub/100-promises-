@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>100 Promises ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#fff5f7,#ffe4ec);
+color:#444;
+overflow-x:hidden;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:30px;
+}
+
+.hero h1{
+font-family:'Great Vibes',cursive;
+font-size:70px;
+color:#ff4f81;
+margin-bottom:15px;
+text-shadow:0 0 20px rgba(255,79,129,.4);
+}
+
+.hero p{
+max-width:700px;
+font-size:18px;
+line-height:1.8;
+margin-bottom:35px;
+}
+
+button{
+padding:16px 40px;
+font-size:18px;
+border:none;
+border-radius:50px;
+background:#ff4f81;
+color:white;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 10px 30px rgba(255,79,129,.3);
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+#book{
+display:none;
+padding:60px 20px;
+max-width:900px;
+margin:auto;
+}
+
+.chapter{
+background:white;
+padding:35px;
+border-radius:25px;
+margin-bottom:40px;
+box-shadow:0 10px 35px rgba(0,0,0,.08);
+}
+
+.chapter h2{
+font-size:34px;
+color:#ff4f81;
+margin-bottom:10px;
+}
+
+.chapter p{
+line-height:1.9;
+}
+.hearts{
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+z-index:-1;
+}
+
+.hearts span{
+position:absolute;
+bottom:-50px;
+font-size:28px;
+animation:floatHeart linear infinite;
+opacity:.7;
+}
+
+.hearts span:nth-child(1){left:5%;animation-duration:10s;}
+.hearts span:nth-child(2){left:18%;animation-duration:13s;}
+.hearts span:nth-child(3){left:30%;animation-duration:9s;}
+.hearts span:nth-child(4){left:45%;animation-duration:12s;}
+.hearts span:nth-child(5){left:60%;animation-duration:15s;}
+.hearts span:nth-child(6){left:75%;animation-duration:11s;}
+.hearts span:nth-child(7){left:88%;animation-duration:14s;}
+.hearts span:nth-child(8){left:95%;animation-duration:10s;}
+
+@keyframes floatHeart{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+20%{
+opacity:.8;
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+.chapter{
+background:#fff;
+padding:35px;
+border-radius:25px;
+margin:40px 0;
+box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+
+.chapter h2{
+text-align:center;
+color:#ff4f81;
+margin-bottom:10px;
+font-size:34px;
+}
+
+.chapter h3{
+text-align:center;
+margin-bottom:20px;
+color:#666;
+font-weight:500;
+}
+
+.chapter-intro{
+text-align:center;
+line-height:1.9;
+margin-bottom:30px;
+}
+
+.promise{
+background:#fff5f8;
+padding:18px 20px;
+margin:15px 0;
+border-left:5px solid #ff4f81;
+border-radius:15px;
+font-size:16px;
+line-height:1.8;
+transition:.3s;
+}
+
+.promise:hover{
+transform:translateX(8px);
+}
+
+.note{
+margin-top:30px;
+padding:25px;
+border-radius:18px;
+background:#fff0f5;
+font-style:italic;
+line-height:1.9;
+text-align:center;
+}
+.divider{
+padding:90px 25px;
+text-align:center;
+}
+
+.divider h2{
+font-family:'Great Vibes',cursive;
+font-size:55px;
+color:#ff4f81;
+margin-bottom:20px;
+}
+
+.divider p{
+max-width:700px;
+margin:auto;
+font-size:18px;
+line-height:2;
+color:#555;
+}
+.progress-bar{
+position:fixed;
+top:0;
+left:0;
+width:0%;
+height:5px;
+background:linear-gradient(90deg,#ff4f81,#ff8fb1);
+z-index:9999;
+transition:width .1s;
+}
+.fade{
+opacity:0;
+transform:translateY(40px);
+transition:all .8s ease;
+}
+
+.fade.show{
+opacity:1;
+transform:translateY(0);
+}
+body{
+scroll-behavior:smooth;
+}
+
+.chapter,
+.divider{
+animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:translateY(50px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+</style>
+
+</head>
+
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<section class="hero">
+
+<h1>100 Promises ❤️</h1>
+
+<p>
+Every promise on this page is a little piece of my heart.
+Not because I had to write them...
+But because loving you has given me a thousand reasons to.
+</p>
+
+<button onclick="openBook()">
+Open My Promises ❤️
+</button>
+
+</section>
+
+<div id="book">
+<section class="chapter">
+
+<h2>❤️ Chapter 1</h2>
+
+<h3>Everyday Promises</h3>
+
+<p class="chapter-intro">
+Har din tumhare saath thoda aur pyaar se jeene ke waade. Ye promises kisi special occasion ke liye nahi, balki har ordinary din ko extraordinary banane ke liye hain.
+</p>
+
+<div class="promise">❤️ Promise #1 — Main har subah tumhare liye dua karungi.</div>
+
+<div class="promise">❤️ Promise #2 — Main tumhari smile ki wajah banne ki hamesha koshish karungi.</div>
+
+<div class="promise">❤️ Promise #3 — Busy hone par bhi tumhare liye waqt zarur nikalungi.</div>
+
+<div class="promise">❤️ Promise #4 — Har din tumhe feel karwaungi ki tum kitne important ho.</div>
+
+<div class="promise">❤️ Promise #5 — Tumhari har chhoti achievement celebrate karungi.</div>
+
+<div class="promise">❤️ Promise #6 — Good Morning aur Good Night kabhi sirf routine messages nahi honge.</div>
+
+<div class="promise">❤️ Promise #7 — Tumhari baatein hamesha dhyan se sunungi.</div>
+
+<div class="promise">❤️ Promise #8 — Har din ek wajah dungi jisse tum smile karo.</div>
+
+<div class="promise">❤️ Promise #9 — Kabhi tumhe akela feel nahi hone dungi.</div>
+
+<div class="promise">❤️ Promise #10 — Har naye din tumse thoda aur zyada pyaar karungi.</div>
+
+<div class="note">
+💌 <b>A Little Note</b><br><br>
+Pyaar sirf bade surprises ka naam nahi hota. Kabhi kabhi ek simple "Kaise ho?", ek unexpected message, ya sirf tumhari smile dekhna hi pure din ko beautiful bana deta hai. Ye pehle 10 promises unhi chhoti chhoti baaton ke naam hain jo mere liye sabse zyada important hain. ❤️
+</div>
+
+</section>
+<section class="divider fade">
+<section class="chapter fad">
+
+<h2>🌸 Chapter 2</h2>
+
+<h3>Care Promises</h3>
+
+<p class="chapter-intro">
+Pyaar sirf "I love you" bolne se nahi hota. Care hi woh language hai jo bina words ke bhi dil tak pahunch jaati hai. Ye waade usi care ke naam hain.
+</p>
+
+<div class="promise">🌸 Promise #11 — Main hamesha tumse poochungi ki tumne khana khaya ya nahi.</div>
+
+<div class="promise">🌸 Promise #12 — Jab tum thak jaoge, main tumhara safe place banungi.</div>
+
+<div class="promise">🌸 Promise #13 — Main tumhari health aur happiness dono ka dhyan rakhungi.</div>
+
+<div class="promise">🌸 Promise #14 — Tumhare stress ko jitna ho sake utna halka karne ki koshish karungi.</div>
+
+<div class="promise">🌸 Promise #15 — Main tumhari har chhoti problem ko bhi important samjhungi.</div>
+
+<div class="promise">🌸 Promise #16 — Jab tum chup hoge, tab bhi tumhe samajhne ki koshish karungi.</div>
+
+<div class="promise">🌸 Promise #17 — Main tumhari har achievement par sabse zyada proud feel karungi.</div>
+
+<div class="promise">🌸 Promise #18 — Main tumhe kabhi akela fight nahi karne dungi.</div>
+
+<div class="promise">🌸 Promise #19 — Main tumhari smile ko hamesha protect karne ki koshish karungi.</div>
+
+<div class="promise">🌸 Promise #20 — Main har din tumhe care feel karwaungi, sirf words se nahi, actions se bhi.</div>
+
+<div class="note">
+💌 <b>A Little Note</b><br><br>
+Care ka matlab perfect hona nahi hota. Care ka matlab hota hai kisi ki fikr itni ho ki uski khushi apni khushi lagne lage. Agar kabhi main words me express na kar paun, to bhi meri care hamesha tumhare saath rahegi. 🌸
+</div>
+
+</section>
+<section class="divider fade">
+
+<h2>🤍 Trust changes everything</h2>
+
+<p>
+Har relationship ka sabse strong foundation trust hota hai. Jab trust hota hai, tab silence bhi samajh aa jaata hai aur distance bhi rishton ko kamzor nahi kar paati. Ye agle 10 waade usi trust ke naam hain.
+</p>
+
+</section>
+
+<section class="chapter fade">
+
+<h2>🤍 Chapter 3</h2>
+
+<h3>Trust Promises</h3>
+
+<p class="chapter-intro">
+Pyaar tab aur bhi khoobsurat lagta hai jab uske saath poora trust ho. Main chahti hoon ki hamare beech hamesha honesty, loyalty aur understanding bani rahe.
+</p>
+
+<div class="promise">🤍 Promise #21 — Main hamesha tumse sach bolungi.</div>
+
+<div class="promise">🤍 Promise #22 — Main kabhi jaanbujhkar tumhara trust nahi todungi.</div>
+
+<div class="promise">🤍 Promise #23 — Main har misunderstanding ko baat karke solve karungi.</div>
+
+<div class="promise">🤍 Promise #24 — Main tumhari feelings ko hamesha respect karungi.</div>
+
+<div class="promise">🤍 Promise #25 — Main kabhi tumhe ignore karke punish nahi karungi.</div>
+
+<div class="promise">🤍 Promise #26 — Main tumhare decisions par bharosa rakhungi.</div>
+
+<div class="promise">🤍 Promise #27 — Main har situation me tumhare saath loyal rahungi.</div>
+
+<div class="promise">🤍 Promise #28 — Main tumhari privacy aur personal space ki respect karungi.</div>
+
+<div class="promise">🤍 Promise #29 — Main kisi bhi problem ko hum dono ke against nahi, problem ke against milkar face karungi.</div>
+
+<div class="promise">🤍 Promise #30 — Main har din hamare trust ko aur bhi strong banane ki puri koshish karungi.</div>
+
+<div class="note">
+
+💌 <b>A Little Note</b><br><br>
+
+Trust ek gift hai jo words se nahi, actions se earn hota hai. Main har roz apne actions se tumhe ye feel karwana chahti hoon ki tumhara bharosa meri sabse badi responsibility hai. Chahe kitna bhi waqt badal jaye, mera yakeen aur mera saath kabhi nahi badlega. 🤍
+
+</div>
+
+</section>
+<section class="divider fade">
+
+<h2>🌙 Forever isn't a word, it's a choice...</h2>
+
+<p>
+Har din ek naya din hota hai, aur har din main tumhe phir se choose karna chahti hoon. Forever sirf future ka promise nahi, balki har present moment ko pyaar se jeene ka decision hai.
+</p>
+
+</section>
+
+<section class="chapter fade">
+
+<h2>🌙 Chapter 4</h2>
+
+<h3>Forever Promises</h3>
+
+<p class="chapter-intro">
+Main sirf aaj ke liye nahi, balki har kal ke liye bhi tumhare saath chalna chahti hoon. Ye waade us safar ke naam hain jo kabhi khatam na ho.
+</p>
+
+<div class="promise">🌙 Promise #31 — Main har din tumhe choose karungi.</div>
+
+<div class="promise">🌙 Promise #32 — Main mushkil waqt me tumhara haath kabhi nahi chhodungi.</div>
+
+<div class="promise">🌙 Promise #33 — Main hamari yaadon ko hamesha sambhal kar rakhungi.</div>
+
+<div class="promise">🌙 Promise #34 — Main kabhi pyaar ko routine nahi banne dungi.</div>
+
+<div class="promise">🌙 Promise #35 — Main har anniversary se zyada har ordinary day ko special banaungi.</div>
+
+<div class="promise">🌙 Promise #36 — Main tumhare saath har naye chapter ko excitement ke saath jeeyungi.</div>
+
+<div class="promise">🌙 Promise #37 — Main tumhari khushi me apni khushi dhoondhungi.</div>
+
+<div class="promise">🌙 Promise #38 — Main har fight ke baad bhi tumhe utna hi pyaar karungi.</div>
+
+<div class="promise">🌙 Promise #39 — Main kabhi hamare sapno par believe karna nahi chhodungi.</div>
+
+<div class="promise">🌙 Promise #40 — Main har kal me bhi tumhara hi saath chahungi.</div>
+
+<div class="note">
+
+💌 <b>A Little Note</b><br><br>
+
+Forever kisi date ya number ka naam nahi hota. Forever woh feeling hai jahan dil har roz ek hi insaan ko phir se choose karta hai. Agar kabhi zindagi hume test kare, tab bhi meri choice wahi rahegi — tum. 🌙
+
+</div>
+
+</section>
+<section class="divider fade">
+
+<h2>✨ Every dream feels brighter with you...</h2>
+
+<p>
+Mere sapne sirf mere nahi rahe. Ab unme tumhari hasi, tumhari success aur hamara future bhi shamil hai. Ye agle waade un sapno ke naam hain jo main tumhare saath poore hote dekhna chahti hoon.
+</p>
+
+</section>
+
+<section class="chapter fade">
+
+<h2>✨ Chapter 5</h2>
+
+<h3>Dream Promises</h3>
+
+<p class="chapter-intro">
+Main chahti hoon ki tumhare har sapne me mera support ho, aur mere har sapne me tumhara saath. Hum dono milkar apni ek khoobsurat duniya banayenge.
+</p>
+
+<div class="promise">✨ Promise #41 — Main tumhare har dream par believe karungi.</div>
+
+<div class="promise">✨ Promise #42 — Main tumhe kabhi apne goals chhodne nahi dungi.</div>
+
+<div class="promise">✨ Promise #43 — Main tumhari har success par sabse zyada khush houngi.</div>
+
+<div class="promise">✨ Promise #44 — Main failures me bhi tumhara confidence banungi.</div>
+
+<div class="promise">✨ Promise #45 — Main tumhare saath naye sapne dekhne se kabhi nahi darungi.</div>
+
+<div class="promise">✨ Promise #46 — Main tumhari growth me hamesha support karungi.</div>
+
+<div class="promise">✨ Promise #47 — Main hamare future ko hope ke saath dekhungi.</div>
+
+<div class="promise">✨ Promise #48 — Main har milestone tumhare saath celebrate karungi.</div>
+
+<div class="promise">✨ Promise #49 — Main kabhi tumhare dreams ko chhota nahi samjhungi.</div>
+
+<div class="promise">✨ Promise #50 — Main har sapne me tumhara haath pakad kar chalungi.</div>
+
+<div class="note">
+
+💌 <b>A Little Note</b><br><br>
+
+Sapne tab aur bhi khoobsurat lagte hain jab unhe kisi apne ke saath dekha jaaye. Main nahi jaanti future kaisa hoga, lekin itna zarur jaanti hoon ki agar tum mere saath ho, to har journey apni destination se bhi zyada beautiful hogi. ✨
+
+</div>
+
+</section>
+<section class="divider fade">
+
+<h2>💌 It's always the little things...</h2>
+
+<p>
+Kabhi ek random message, kabhi ek smile, kabhi bina wajah "I miss you" keh dena...
+Pyaar aksar inhi chhoti chhoti cheezon me chhupa hota hai. Aur sach kahun, meri favourite memories bhi yehi little moments hain.
+</p>
+
+</section>
+
+<section class="chapter fade">
+
+<h2>💌 Chapter 6</h2>
+
+<h3>Little Things</h3>
+
+<p class="chapter-intro">
+Main promise karti hoon ki hamare relationship ki chhoti chhoti khushiyon ko kabhi ordinary nahi hone dungi. Kyunki mere liye wahi moments sabse priceless hain.
+</p>
+
+<div class="promise">💌 Promise #51 — Main tumhare random messages ka bhi utni hi excitement se reply karungi.</div>
+
+<div class="promise">💌 Promise #52 — Main tumhari favourite cheezein hamesha yaad rakhungi.</div>
+
+<div class="promise">💌 Promise #53 — Main bina kisi reason ke bhi tumhe special feel karwaungi.</div>
+
+<div class="promise">💌 Promise #54 — Main har memory ko dil se sambhal kar rakhungi.</div>
+
+<div class="promise">💌 Promise #55 — Main tumhari hasi ko kabhi ordinary nahi samjhungi.</div>
+
+<div class="promise">💌 Promise #56 — Main tumhare har special din ko aur bhi beautiful banaungi.</div>
+
+<div class="promise">💌 Promise #57 — Main tumhe har roz appreciate karungi.</div>
+
+<div class="promise">💌 Promise #58 — Main hamari photos aur memories ko hamesha treasure karungi.</div>
+
+<div class="promise">💌 Promise #59 — Main tumhe kabhi taken for granted feel nahi hone dungi.</div>
+
+<div class="promise">💌 Promise #60 — Main har chhoti khushi ko tumhare saath celebrate karungi.</div>
+
+<div class="note">
+
+💌 <b>A Little Note</b><br><br>
+
+Zindagi ke sabse khoobsurat moments aksar planned nahi hote. Woh bas ho jaate hain... aur jab tum saath hote ho, har chhoti si baat bhi meri favourite memory ban jaati hai. ❤️
+
+</div>
+
+</section>
+<section class="divider fade">
+
+<h2>🌹 Love is choosing you, every single day...</h2>
+
+<p>
+Pyaar mere liye sirf ek feeling nahi hai. Ye har din tumhe phir se choose karne ka decision hai. Ye waade mere dil ke sabse kareeb hain, kyunki inme sirf words nahi, meri poori feelings hain.
+</p>
+
+</section>
+
+<section class="chapter fade">
+
+<h2>🌹 Chapter 7</h2>
+
+<h3>Love Promises</h3>
+
+<p class="chapter-intro">
+Main tumse sirf aaj nahi, har naye din aur har naye version of you se pyaar karna chahti hoon. Ye chapter mere dil ki awaaz hai.
+</p>
+
+<div class="promise">🌹 Promise #61 — Main tumse har din waise hi pyaar karungi jaise pehle din kiya tha.</div>
+
+<div class="promise">🌹 Promise #62 — Main kabhi tumhari value ko kam nahi hone dungi.</div>
+
+<div class="promise">🌹 Promise #63 — Main har din tumhe yaad dilati rahungi ki tum kitne special ho.</div>
+
+<div class="promise">🌹 Promise #64 — Main tumhari imperfections ko bhi utna hi pyaar karungi jitna tumhari strengths ko.</div>
+
+<div class="promise">🌹 Promise #65 — Main kabhi pyaar ko sirf words tak simit nahi rakhungi.</div>
+
+<div class="promise">🌹 Promise #66 — Main tumhe respect aur kindness ke saath hamesha treat karungi.</div>
+
+<div class="promise">🌹 Promise #67 — Main har fight ke baad bhi tumhara haath pakadne wali insaan rahungi.</div>
+
+<div class="promise">🌹 Promise #68 — Main tumhare saath naye memories banati rahungi.</div>
+
+<div class="promise">🌹 Promise #69 — Main kabhi tumhe ye feel nahi hone dungi ki tum akele ho.</div>
+
+<div class="promise">🌹 Promise #70 — Main har heartbeat ke saath tumhari happiness ki dua karti rahungi.</div>
+
+<div class="note">
+
+💌 <b>A Little Note</b><br><br>
+
+Agar kabhi koi mujhse pooche ki pyaar kaisa dikhta hai, to shayad main tumhari taraf dekh kar muskura doon. Mere liye pyaar ka matlab tum ho—tumhari hasi, tumhari care, tumhari presence, aur woh sukoon jo sirf tumhare saath feel hota hai. 🌹❤️
+
+</div>
+
+</section>
+<section class="divider fade">
+
+<h2>🫂 No matter what, I'm with you...</h2>
+
+<p>
+Zindagi me har din perfect nahi hoga. Kabhi khushi hogi, kabhi challenges aayenge. Lekin ek baat kabhi nahi badlegi—main har situation me tumhare saath khadi rehna chahti hoon.
+</p>
+
+</section>
+
+<section class="chapter fade">
+
+<h2>🫂 Chapter 8</h2>
+
+<h3>Support Promises</h3>
+
+<p class="chapter-intro">
+Pyaar sirf khushiyon me saath rehna nahi hota. Asli pyaar woh hota hai jo mushkil waqt me bhi ek dusre ka haath kabhi nahi chhodta.
+</p>
+
+<div class="promise">🫂 Promise #71 — Main tumhari har success me sabse zyada proud feel karungi.</div>
+
+<div class="promise">🫂 Promise #72 — Main tumhari har failure me tumhara hausla banungi.</div>
+
+<div class="promise">🫂 Promise #73 — Main tumhare dreams ko kabhi akela nahi chhodungi.</div>
+
+<div class="promise">🫂 Promise #74 — Main tumhari har decision ko respect karungi.</div>
+
+<div class="promise">🫂 Promise #75 — Main tumhari strength bhi banungi aur tumhara comfort bhi.</div>
+
+<div class="promise">🫂 Promise #76 — Jab tum thak jaoge, main tumhe yaad dilaoongi ki tum kitne strong ho.</div>
+
+<div class="promise">🫂 Promise #77 — Main tumhari har chhoti progress ko celebrate karungi.</div>
+
+<div class="promise">🫂 Promise #78 — Main kabhi tumhara saath circumstances ki wajah se nahi chhodungi.</div>
+
+<div class="promise">🫂 Promise #79 — Main har problem ko 'tumhari problem' nahi, 'hamari problem' samjhungi.</div>
+
+<div class="promise">🫂 Promise #80 — Main har din tumhare saath khadi rehne ka waada karti hoon.</div>
+
+<div class="note">
+
+💌 <b>A Little Note</b><br><br>
+
+Main perfect nahi hoon, aur shayad har problem solve bhi na kar paun. Lekin ek promise zarur karti hoon—jab bhi tumhe kisi apne ki zarurat hogi, main tumhare saath khadi milungi. Kabhi ek step aage, kabhi ek step peeche... lekin hamesha tumhare saath. 🫂❤️
+
+</div>
+
+</section>
+<section class="divider fade">
+
+<h2>💍 Our future begins with today's promises...</h2>
+
+<p>
+Main future predict nahi kar sakti, lekin ek baat zarur choose kar sakti hoon — har naye kal me tumhara saath. Ye waade us future ke naam hain jise main tumhare saath milkar likhna chahti hoon.
+</p>
+
+</section>
+
+<section class="chapter fade">
+
+<h2>💍 Chapter 9</h2>
+
+<h3>Future Promises</h3>
+
+<p class="chapter-intro">
+Main sirf aaj ke liye nahi, balki har aane wale kal ke liye bhi tumhare saath chalna chahti hoon. Har naya chapter, har nayi beginning... tumhare saath.
+</p>
+
+<div class="promise">💍 Promise #81 — Main hamare future par hamesha believe karungi.</div>
+
+<div class="promise">💍 Promise #82 — Main har naye chapter ko tumhare saath smile ke saath welcome karungi.</div>
+
+<div class="promise">💍 Promise #83 — Main hamare sapno ke liye patience rakhungi.</div>
+
+<div class="promise">💍 Promise #84 — Main kabhi hope nahi chhodungi.</div>
+
+<div class="promise">💍 Promise #85 — Main har naye memory ko dil se jeeyungi.</div>
+
+<div class="promise">💍 Promise #86 — Main tumhare har milestone par sabse zor se celebrate karungi.</div>
+
+<div class="promise">💍 Promise #87 — Main waqt badalne par bhi apni care nahi badalne dungi.</div>
+
+<div class="promise">💍 Promise #88 — Main har mushkil me tumhare saath solution dhoondhungi.</div>
+
+<div class="promise">💍 Promise #89 — Main har naye din tumhe appreciate karne ka ek reason zarur dhoondhungi.</div>
+
+<div class="promise">💍 Promise #90 — Main har future plan me tumhari khushi ko importance dungi.</div>
+
+<div class="note">
+
+💌 <b>A Little Note</b><br><br>
+
+Future kisi ko nahi pata, lekin agar us safar me tum saath ho, to uncertainty bhi itni scary nahi lagti. Mere liye destination se zyada important woh insaan hai jiske saath main us raaste par chal rahi hoon — aur woh tum ho. ❤️
+
+</div>
+
+</section>
+<section class="divider fade">
+
+<h2>♾️ Some promises never end...</h2>
+
+<p>
+Agar pyaar ko kisi number me define kiya ja sakta, to shayad ye 100 promises kaafi hote. Lekin sach ye hai ki mera pyaar in 100 promises se bahut zyada hai. Ye sirf ek shuruaat hai.
+</p>
+
+</section>
+
+<section class="chapter fade">
+
+<h2>♾️ Chapter 10</h2>
+
+<h3>Endless Promises</h3>
+
+<p class="chapter-intro">
+Ye aakhri 10 promises sirf words nahi hain. Ye meri taraf se tumhare liye ek chhota sa forever hain.
+</p>
+
+<div class="promise">♾️ Promise #91 — Main tumhari respect hamesha sabse upar rakhungi.</div>
+
+<div class="promise">♾️ Promise #92 — Main kabhi tumhari efforts ko ignore nahi karungi.</div>
+
+<div class="promise">♾️ Promise #93 — Main tumhe har din appreciate karungi.</div>
+
+<div class="promise">♾️ Promise #94 — Main tumhari smile ki hifazat karne ki puri koshish karungi.</div>
+
+<div class="promise">♾️ Promise #95 — Main har yaad ko sambhal kar rakhungi.</div>
+
+<div class="promise">♾️ Promise #96 — Main har din tumhare liye dua karungi.</div>
+
+<div class="promise">♾️ Promise #97 — Main kabhi "I love you" ko sirf words nahi banne dungi.</div>
+
+<div class="promise">♾️ Promise #98 — Main tumhare saath har naye din ko gratitude ke saath jeeyungi.</div>
+
+<div class="promise">♾️ Promise #99 — Main har roz tumhe choose karungi.</div>
+
+<div class="promise">
+❤️ <strong>Promise #100 — Chahe zindagi humein kitni bhi nayi kahaniyan de, main har chapter me tumhari khushi, tumhari izzat aur tumhara saath apni priority rakhne ki puri koshish karti rahungi.</strong>
+</div>
+
+<div class="note">
+
+<h3>💌 One Last Letter</h3>
+
+<p>
+Agar tum yahan tak padh chuke ho, to shayad tum samajh gaye hoge ki ye website sirf 100 promises ki list nahi thi. Ye mere dil ke 100 chhote chhote pieces the, jo maine sirf tumhare liye likhe hain.
+</p>
+
+<p>
+Ho sakta hai main perfect na hoon. Ho sakta hai kabhi galtiyan bhi karun. Lekin ek baat hamesha sach rahegi — meri intentions, meri care aur meri prayers hamesha tumhare saath rahengi.
+</p>
+
+<p>
+Thank you, meri life me aane ke liye. Thank you, meri smile ki wajah banne ke liye. Aur thank you, itna pyaar dene ke liye ki mujhe ye 100 promises likhne ka mann hua.
+</p>
+
+<p style="text-align:center;font-size:22px;margin-top:25px;">
+❤️ I Love You. Today. Tomorrow. Always. ❤️
+</p>
+
+</div>
+
+</section>
+<section class="divider fade">
+
+<h2 style="font-size:70px;">The End?</h2>
+
+<p style="font-size:24px;margin-top:20px;">
+No...
+</p>
+
+<p style="font-size:28px;font-family:'Great Vibes',cursive;color:#ff4f81;margin-top:20px;">
+Because my promises to you will never end... ❤️♾️
+</p>
+
+<div style="font-size:80px;margin:40px 0;">
+❤️ ♾️ ❤️
+</div>
+
+<p style="max-width:700px;margin:auto;line-height:2;font-size:19px;">
+
+Ye website yahin khatam hoti hai...
+
+Lekin mera pyaar nahi.
+
+Ye 100 promises sirf woh baatein hain jo main words me likh paayi.
+
+Baaki hazaaron promises meri prayers me hain...
+meri care me hain...
+meri respect me hain...
+aur har us smile me hain jo tumhare chehre par dekhna chahti hoon.
+
+Agar kabhi tumhe lage ki duniya bahut mushkil ho gayi hai...
+
+To bas yaad rakhna...
+
+Kahin na kahin ek dil hai...
+
+Jo har din tumhare liye dua karta hai.
+
+Aur hamesha karta rahega. ❤️
+
+</p>
+
+<h2 style="margin-top:60px;font-family:'Great Vibes',cursive;color:#ff4f81;font-size:55px;">
+Forever Yours ❤️
+</h2>
+
+<p style="font-size:22px;margin-top:15px;">
+With all my love...
+</p>
+
+<p style="font-size:35px;font-family:'Great Vibes',color:#ff4f81;margin-top:15px;">
+~ Isha ❤️
+</p>
+
+</section>
+<h2>Love is in the little things... ❤️</h2>
+
+<p>
+Kabhi kabhi pyaar loud nahi hota. Woh ek simple "Take care", ek "Reached home?" ya bina kisi reason ke yaad kar lena hota hai. Agar roz ke chhote moments me pyaar ho, to zindagi ke bade moments khud hi beautiful ban jaate hain. Ye bas shuruaat hai... abhi mere dil me aur bhi bahut saare waade hain jo sirf tumhare liye hain. 🌸
+</p>
+
+</section>
+</div>
+
+<script>
+
+function openBook(){
+
+document.querySelector(".hero").style.display="none";
+
+document.getElementById("book").style.display="block";
+
+window.scrollTo(0,0);
+
+}
+window.addEventListener("scroll",function(){
+
+let scrollTop=document.documentElement.scrollTop;
+
+let scrollHeight=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+
+let progress=(scrollTop/scrollHeight)*100;
+
+document.getElementById("progressBar").style.width=progress+"%";
+
+});
+const faders=document.querySelectorAll(".fade");
+
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+});
+
+faders.forEach(item=>{
+observer.observe(item);
+});
+</script>
+<div class="hearts">
+    <span>❤️</span>
+    <span>🤍</span>
+    <span>💖</span>
+    <span>💕</span>
+    <span>🌸</span>
+    <span>❤️</span>
+    <span>✨</span>
+    <span>💗</span>
+</div>
+</body>
+
+</html>
